@@ -608,6 +608,14 @@ SVCEOF
         fi
     fi
 
+    # --- BATOCERA VERSION OVERRIDE ---
+    mount -o remount,rw /
+    printf '%s\n' \
+        '#!/bin/sh' \
+        'if test "${1}" = "--extra"; then echo "none"; else cat /usr/share/batocera/batocera.version; fi' \
+        > /usr/bin/batocera-version
+    chmod +x /usr/bin/batocera-version
+    batocera-save-overlay
     log "!!!!System pack update finished!!!!"
     echo "STATUS_SYS=OK" >> "$STATUS_FILE"
 }
