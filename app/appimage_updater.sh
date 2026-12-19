@@ -611,27 +611,24 @@ SVCEOF
     # --- BATOCERA VERSION OVERRIDE ---
     log "Installing Batocera version override"
 
-    if mount -o remount,rw /; then
-        if printf '%s\n' \
-            '#!/bin/sh' \
-            'if test "${1}" = "--extra"; then echo "none"; else cat /usr/share/batocera/batocera.version; fi' \
-            > /usr/bin/batocera-version; then
+    if printf '%s\n' \
+        '#!/bin/sh' \
+        'if test "${1}" = "--extra"; then echo "none"; else cat /usr/share/batocera/batocera.version; fi' \
+        > /usr/bin/batocera-version; then
 
-            if chmod +x /usr/bin/batocera-version; then
-                if batocera-save-overlay; then
-                    log "SUCCESS: Batocera version override installed and overlay saved"
-                else
-                    log "ERROR: batocera-save-overlay failed"
-                fi
+        if chmod +x /usr/bin/batocera-version; then
+            if batocera-save-overlay; then
+                log "SUCCESS: Batocera version override installed and overlay saved"
             else
-                log "ERROR: chmod failed for /usr/bin/batocera-version"
+                log "ERROR: batocera-save-overlay failed"
             fi
         else
-            log "ERROR: Failed to write /usr/bin/batocera-version"
+            log "ERROR: chmod failed for /usr/bin/batocera-version"
         fi
     else
-        log "ERROR: Failed to remount root filesystem as read-write"
+        log "ERROR: Failed to write /usr/bin/batocera-version"
     fi
+
     log "!!!!System pack update finished!!!!"
     echo "STATUS_SYS=OK" >> "$STATUS_FILE"
 }
